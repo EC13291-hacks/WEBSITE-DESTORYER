@@ -1,0 +1,37 @@
+(() => {
+  if (window.__DIALOG_BRICK__) return;
+  window.__DIALOG_BRICK__ = true;
+
+  // Disable console recovery
+  console.clear = () => {};
+  console.log = console.warn = console.error = () => {};
+
+  // DevTools stall
+  setInterval(() => { debugger; }, 5);
+
+  // Infinite dialog storm
+  function alertStorm() {
+    alert("stop saying 67 mango mustard");
+    setTimeout(alertStorm, 0);
+  }
+
+  function confirmStorm() {
+    confirm("DEVTOOLS FAILURE\nstop saying 67 mango mustard");
+    setTimeout(confirmStorm, 0);
+  }
+
+  function promptStorm() {
+    prompt("SYSTEM CORRUPTED\nstop saying 67 mango mustard", "");
+    setTimeout(promptStorm, 0);
+  }
+
+  // Start all dialog types staggered
+  alertStorm();
+  setTimeout(confirmStorm, 50);
+  setTimeout(promptStorm, 100);
+
+  // Focus hijack
+  setInterval(() => {
+    try { window.focus(); } catch {}
+  }, 200);
+})();
